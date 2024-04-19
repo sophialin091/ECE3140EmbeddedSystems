@@ -1,9 +1,19 @@
-# Project Descriptions for Team cc2785-vrs29
+# Project Descriptions for Team ccd67-mse63
 
-## cc2785
-We were considering making a controller for a driving game. This controller should support any a variety of consoles. Players would use the board to control their vehicles through motion controls and buttons.## vrs29
-We want to create a steering wheel controller for the open source racing game SuperTuxKart. We want the user to be able to rotate the device in order to control the steering direction in the game and to use the controller's buttons to set the speed of the car.
+## ccd67
+Partner filled out## mse63
+Project proposal:
+
+* Baseline:
+
+* Single board audio input to output that takes in arbitrary sounds and outputs them through a speaker
+
+* Ambitious:
+
+* 2 way synchronous audio communication, with two boards taking turns to send data packets
+
+* The goal is to complete the ambitious project, but given the time constraints it may be difficult to achieve full functionality, so we will start by attempting to accomplish our baseline goal, and if time permits will implement the communication system between two boards
 # Feedback
 # Project Web-Page
 
-The project web-pages will also be hosted on github in this repo in the "page" branch. You can edit it by switching branches and modifying the files, or by pushing to the branch. Here is a link to a minmal web-page that you can edit and modify: [https://pages.github.coecis.cornell.edu/ece3140-sp2024/cc2785-vrs29](https://pages.github.coecis.cornell.edu/ece3140-sp2024/cc2785-vrs29)
+The project web-pages will also be hosted on github in this repo in the "page" branch. You can edit it by switching branches and modifying the files, or by pushing to the branch. Here is a link to a minmal web-page that you can edit and modify: [https://pages.github.coecis.cornell.edu/ece3140-sp2024/ccd67-mse63](https://pages.github.coecis.cornell.edu/ece3140-sp2024/ccd67-mse63)
