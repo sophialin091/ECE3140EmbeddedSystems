@@ -102,6 +102,24 @@ void led_off(void);
  */
 void set15MHz(void);
 
+/* This function should take an array of length num_led of gbr32_t values
+ * and sequentially output them on the appropriate pin to control num_led
+ * daisy-chained LEDs. rgb_vals[0] should be output first. Calling this
+ * function twice in a row should overwrite the old values of the LEDs.
+ *
+ * Since the board only has two chained LEDs, you should only see the first
+ * two RGB values displayed on the board even if you call it with more.
+ *
+ * Implement this function in led.c
+ */
+void set_leds(grb32_t * rgb_vals, uint32_t num_led);
+
+/* Output a bitstream for turning off num_led daisy-chained LEDs
+ *
+ * Implement this function in led.c
+ */
+void leds_off(uint32_t num_led);
+
 /*
  * Handy delay function that you are welcome to use.
  * These functions assume a core clock of 15MHz.

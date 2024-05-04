@@ -20,7 +20,6 @@ struct process_state{
 	unsigned int *sp;
 	unsigned int *orig_sp;
 	int n;
-	int blocked;
 	struct process_state * next;
 };
 

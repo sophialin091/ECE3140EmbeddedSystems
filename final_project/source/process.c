@@ -34,11 +34,22 @@ static void process_free(process_t *proc) {
 	free(proc);
 }
 
+// PIT1 timer interrupt that updates LCD screen
+void PIT1_Service(void){
+	/*
+	Insert Code Here
+	*/
+
+	PIT->CHANNEL[1].TFLG = PIT_TFLG_TIF_MASK;
+}
+
 /* Starts up the concurrent execution */
 void process_start (void) {
 	SIM->SCGC6 |= SIM_SCGC6_PIT_MASK;
 	PIT->MCR = 0;
-	PIT->CHANNEL[0].LDVAL = DEFAULT_SYSTEM_CLOCK / 10;
+	PIT->CHANNEL[0].LDVAL = DEFAULT_SYSTEM_CLOCK / 10; // 15MHz / 10Hz
+	PIT->CHANNEL[1].LDVAL = DEFAULT_SYSTEM_CLOCK; // 15MHz / 1Hz
+	PIT->CHANNEL[1].TCTRL = PIT_TCTRL_TIE_MASK | PIT_TCTRL_TEN_MASK;
 	NVIC_EnableIRQ(PIT_IRQn);
 	// Don't enable the timer yet. The scheduler will do so itself
 	
@@ -61,7 +72,6 @@ int process_create (void (*f)(void), int n) {
 	
 	proc->sp = proc->orig_sp = sp;
 	proc->n = n;
-	proc->blocked = 0;
 	
 	enqueue(proc,&process_queue);
 	

@@ -199,3 +199,23 @@ void green_toggle_frdm(void){
 	PTD->PTOR = 1<<5;
 }
 
+void set_leds(grb32_t * rgb_vals, uint32_t num_led){
+	if (num_led == 1){
+		set_led(rgb_vals[0]);
+	}
+	else if (num_led == 2) {
+		set_led(rgb_vals[0]);
+		set_led(rgb_vals[1]);
+	}
+};
+
+void leds_off(uint32_t num_led){
+	if (num_led == 1){
+		led_off();
+		}
+	else if (num_led == 2) {
+		led_off();
+		led_off();
+	}
+};
+
