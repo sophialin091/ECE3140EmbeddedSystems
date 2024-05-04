@@ -2,7 +2,7 @@
 
 ## epl44
 Answered## sl2383
-We will make an automatic guitar tuner using PID controls. A person would play a string and enter a desired note to the software. If the note picked up by the microphone matches the desired note, then a green LED would light up on the board. Otherwise, the program will utilize PID controls to turn a servo motor to tune the guitar string until the string is in tune. ## ss2723
+We will make a thermal LED that changes the external LED color based on the temperature sensed on a thermistor. The temperature will also be displayed on the on board LCD screen. Finally we will turn on either the red or green on board LED based on whether the temperature is increasing or decreasing.
 
 # Feedback
 # Project Web-Page
