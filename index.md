@@ -26,8 +26,14 @@ We would like your final project page to have the following structure:
 
 #### Overview (Fill in for web checkin May 3)
 In addition to the text, this should have the video (not needed by May 3) and the system diagram in it. You can embed an youtube video here. Please use a horizontal layout for the video if possible. 
+
+We will create a thermal LED that changes its color based on the temperature of an external thermistor. We will use the onboard ADC on the FRDM-KL46Z to get readings from the thermistor. Then, we will use the Steinhart-Hart equation to calculate the temperature in degrees Celsius. Higher temperatures will correspond to warmer colors and lower temperatures will show cooler colors on the LED. We will use the onboard LCD screen to display the temperature at a rate of 1 Hz. The display will update the LCD screen with the most recent temperature once every second. Additionally, we will observe the rate of change. If the rate of change is negative, the onboard green LED will turn on. If the rate of change is positive, the red onboard LED will turn on.
+
 #### Technical Approach (Fill in for web checkin May 3)
 Use pictures and diagram where appropriate. For the checkin we want a draft of this section, you are free to change it further. 
+
+We will create a thermal LED that changes its color based on the temperature of an external thermistor. We will use the onboard ADC on the FRDM-KL46Z to get readings from the thermistor. Then, we will use the Steinhart-Hart equation to calculate the temperature in degrees Celsius. Higher temperatures will correspond to warmer colors and lower temperatures will show cooler colors on the LED. We will use the onboard LCD screen to display the temperature at a rate of 1 Hz. The display will update the LCD screen with the most recent temperature once every second. Additionally, we will observe the rate of change. If the rate of change is negative, the onboard green LED will turn on. If the rate of change is positive, the red onboard LED will turn on.
+
 #### Testing and Debugging
 Talk about your testing approach or subtle bugs you made/found.
 #### Team Work 
