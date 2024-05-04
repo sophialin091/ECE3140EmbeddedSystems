@@ -1,9 +1,20 @@
-## Overview
-*In addition to the text, this should have the video (not needed by May 3) and the system diagram in it. You can embed a Youtube video here. Please use a horizontal layout for the video if possible.*
+# Project Descriptions for Team epl44-sl2383-ss2723
 
-We will create a thermal LED that changes its color based on the temperature of an external thermistor. We will use the onboard ADC on the FRDM-KL46Z to get readings from the thermistor. Then, we will use the Steinhart-Hart equation to calculate the temperature in degrees Celsius. Higher temperatures will correspond to warmer colors and lower temperatures will show cooler colors on the LED. We will use the onboard LCD screen to display the temperature at a rate of 1 Hz. The display will update the LCD screen with the most recent temperature once every second. Additionally, we will observe the rate of change. If the rate of change is negative, the onboard green LED will turn on. If the rate of change is positive, the red onboard LED will turn on.
+## epl44
+Answered## sl2383
+We will make an automatic guitar tuner using PID controls. A person would play a string and enter a desired note to the software. If the note picked up by the microphone matches the desired note, then a green LED would light up on the board. Otherwise, the program will utilize PID controls to turn a servo motor to tune the guitar string until the string is in tune. ## ss2723
 
-## Technical Approach
-*Use pictures and diagrams where appropriate. For the check in we want a draft of this section, you are free to change it further.*
-![[Pasted image 20240503231947.png]]
-Our design uses the FRDM board to process the analog output of a voltage divider circuit. From the measured voltage, we will calculate the temperature. We will use the calculated temperature to adjust the RGB values of the external LED. The FRDM-KL46Z will also compute the rate of change in temperature based on the change in analog voltage on the ADC, and blink the corresponding on-board LEDs. It additionally will output the temperature to the onboard LCD screen. All three functions will be running concurrently. There will be a timer interrupt every second to update the LCD screen.
+# Feedback
+
+I like it! It is ambitious but doable. I would break this down so that you can have a final project page even if the different parts don't work. 
+
+1. Get a microphone to work
+2. Focuss on extracting the frequency (you can either use and  FFT or you can make a very narrow band-pass filter and look at the power in the output)
+3. Work on the mechanics
+
+You can split these tasks (and even work on the algorihtm for 2 on the PC while you are working on 1). It might be quicker to debug 2 on a computer once you get an audio sample from the board. 
+
+
+# Project Web-Page
+
+The project web-pages will also be hosted on github in this repo in the "page" branch. You can edit it by switching branches and modifying the files, or by pushing to the branch. Here is a link to a minmal web-page that you can edit and modify: [https://pages.github.coecis.cornell.edu/ece3140-sp2024/epl44-sl2383-ss2723](https://pages.github.coecis.cornell.edu/ece3140-sp2024/epl44-sl2383-ss2723)
