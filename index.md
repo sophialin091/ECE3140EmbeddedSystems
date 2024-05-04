@@ -32,6 +32,8 @@ We will create a thermal LED that changes its color based on the temperature of 
 #### Technical Approach (Fill in for web checkin May 3)
 Use pictures and diagram where appropriate. For the checkin we want a draft of this section, you are free to change it further. 
 
+![alt text](<Screenshot 2024-05-03 231925.png>)
+
 Our design uses the FRDM board to process the analog output of a voltage divider circuit. From the measured voltage, we will calculate the temperature. We will use the calculated temperature to adjust the RGB values of the external LED. The FRDM-KL46Z will also compute the rate of change in temperature based on the change in analog voltage on the ADC, and blink the corresponding on-board LEDs. It additionally will output the temperature to the onboard LCD screen. All three functions will be running concurrently. There will be a timer interrupt every second to update the LCD screen.
 
 
