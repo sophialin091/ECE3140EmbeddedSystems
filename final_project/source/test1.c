@@ -1,3 +1,4 @@
+// test hotter/cooler functions
 #include "led.h"
 #include "temp.h"
 
