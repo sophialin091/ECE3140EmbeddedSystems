@@ -1,0 +1,11 @@
+"Task Aware Debugger for GDB" version 11.9.0 (202311161535)
+Copyright 2016-2023 NXP
+==================================
+11:40:49.962 INFO: [ZephyrRTOS] .config file could not be read [C:\Users\sunst\OneDrive\Documents\GitHub\epl44-sl2383-ss2723\finalp\Debug\.config (The system cannot find the file specified)]
+11:40:49.962 INFO: [TadModel] DSF session ID 0 has started.
+11:40:55.291 INFO: [TadState] TAD state changed: DEBUG_STARTED -> DEBUG_INIT_0 (SUSPENDED, USER_REQUEST)
+11:40:57.739 INFO: [TadState] TAD state changed: DEBUG_INIT_0 -> DEBUG_INIT_1 (RESUMED, USER_REQUEST)
+11:40:57.805 INFO: [TadState] TAD state changed: DEBUG_INIT_1 -> DEBUG_SUSPENDED (SUSPENDED, BREAKPOINT)
+11:41:00.202 INFO: [TadState] TAD state changed: DEBUG_SUSPENDED -> DEBUG_RESUMED (RESUMED, USER_REQUEST)
+11:44:21.420 INFO: [TadState] TAD state changed: DEBUG_RESUMED -> READY (SUSPENDED, SIGNAL)
+11:44:23.446 INFO: [TadModel] DSF session ID 0 has ended.
