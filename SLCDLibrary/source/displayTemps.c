@@ -19,6 +19,21 @@ float room_temperatures[100] = {
     36.51, 38.08, 37.03, 38.99
 };
 
+static void checkChange(int i){
+	if(i > 0){
+	   	if (room_temperatures[i] - room_temperatures[i - 1] > 0){
+	   		green_on_frdm();
+	   		red_off_frdm();
+ 		}else if(room_temperatures[i] - room_temperatures[i - 1] < 0){
+			red_on_frdm();
+   			green_off_frdm();
+   		}else{
+   			red_off_frdm();
+   			green_off_frdm();
+   		}
+   	}
+}
+
 int main(void)
 {
 	grb32_t led_val;
@@ -29,22 +44,7 @@ int main(void)
     	setDecimal(room_temperatures[i]);
     	color_picker(room_temperatures[i], &led_val);
     	set_led(led_val);
-
-    	if(i > 0){
-    		if (room_temperatures[i] - room_temperatures[i - 1] > 0){
-    			green_on_frdm();
-    			red_off_frdm();
-    		}else if(room_temperatures[i] - room_temperatures[i - 1] < 0){
-    			red_on_frdm();
-    			green_off_frdm();
-    		}else{
-    			red_off_frdm();
-    			green_off_frdm();
-    		}
-    	}
-
-
-
+    	checkChange(i);
     	SLCD_StartDisplay(LCD);
     	SLCD_TimeDelay(0xFFFFFFU / 8);
     	SLCD_StopDisplay(LCD);
