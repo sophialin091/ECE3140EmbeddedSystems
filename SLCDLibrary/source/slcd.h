@@ -49,7 +49,5 @@ void setNumber(uint32_t num);
 void setDecimal(float dec);
 
 
-void setPoint(uint32_t dig);
-
 
 
