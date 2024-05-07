@@ -15,4 +15,6 @@ void cooler(grb32_t * led);
 
 void color_picker(float temp, grb32_t * led);
 
+void colorFromTemp(float temp, grb32_t * led);
+
 #endif /* TEMP_H_ */

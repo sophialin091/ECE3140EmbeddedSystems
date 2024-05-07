@@ -64,3 +64,9 @@ void color_picker(float temp, grb32_t * led){
 		led->blue = 64;
 	}
 }
+
+void colorFromTemp(float temp, grb32_t * led){
+	led->red = ((temp - 20) * 6.4);
+	led->green = 0;
+	led->blue = (255 - (temp - 20) * 6.4);
+}
