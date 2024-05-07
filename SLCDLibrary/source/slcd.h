@@ -47,3 +47,9 @@ void setNumber(uint32_t num);
  * @param dec The decimal number to display; must be between 0.00 and 99.99 inclusive.
  */
 void setDecimal(float dec);
+
+
+void setPoint(uint32_t dig);
+
+
+

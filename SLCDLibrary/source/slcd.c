@@ -115,10 +115,44 @@ void setDigit(uint32_t digit, uint32_t position){
 	SLCD_SetFrontPlaneSegments(LCD, secondPin, secondPart);
 }
 
-void setPoint(uint32_t x){
-	if(x){
-		SLCD_SetFrontPlaneSegments(LCD, 8, 0x01);
+void setPoint(uint32_t dig){
+	int secondPart = 0;
+	switch(dig){
+		case 0:
+			secondPart = 0x0E;
+			break;
+		case 1:
+			secondPart = 0x00;
+			break;
+		case 2:
+			secondPart = 0x0C;
+			break;
+		case 3:
+			secondPart = 0x0E;
+			break;
+		case 4:
+			secondPart = 0x06;
+			break;
+		case 5:
+			secondPart = 0x0A;
+			break;
+		case 6:
+			secondPart = 0x0A;
+			break;
+		case 7:
+			secondPart = 0x0E;
+			break;
+		case 8:
+			secondPart = 0x0E;
+			break;
+		case 9:
+			secondPart = 0x0E;
+			break;
+		default:
+			secondPart = 0x00;
+			break;
 	}
+	SLCD_SetFrontPlaneSegments(LCD, 8, secondPart | 0x01);
 }
 
 void setNumber(uint32_t num){
@@ -151,7 +185,7 @@ void setDecimal(float dec){
 
 	setDigit(tens, 0);
 	setDigit(ones, 1);
-	setPoint(1);
+	setPoint(ones);
 	setDigit(tenths, 2);
 	setDigit(hundredths, 3);
 }

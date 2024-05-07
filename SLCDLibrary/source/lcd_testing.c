@@ -19,7 +19,7 @@ static void test1(){
  * This test displays the decimal number 91.93 on the SLCD
  */
 static void test2(){
-	setDecimal(91.93);
+	setDecimal(93.93);
 	SLCD_StartDisplay(LCD);
 	SLCD_TimeDelay(0xFFFFFFU);
 	SLCD_StopDisplay(LCD);
