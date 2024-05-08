@@ -116,11 +116,12 @@ void led_init(void) {
 	PTE->PDDR |= 1 << SERIAL_LED_PIN; // make it output
 
 	set15MHz();
+	delay(500);
 
 	led_off();
 	led_off();
 
-	delay(1);
+
 }
 
 void delay(uint32_t ms){

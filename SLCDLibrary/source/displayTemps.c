@@ -38,16 +38,25 @@ int main(void)
 	grb32_t led_val;
 	led_init();
     SLCD_Setup();
+    float temp;
 
     for(int i = 0; i < 100; i++){
-    	setDecimal(room_temperatures[i]);
-    	colorFromTemp(room_temperatures[i], &led_val);
+//    	setDecimal(room_temperatures[i]);
+    	color_picker(room_temperatures[i], &led_val);
     	set_led(led_val);
-    	checkChange(i);
-    	SLCD_StartDisplay(LCD);
-    	SLCD_TimeDelay(0xFFFFFFU / 8);
-    	SLCD_StopDisplay(LCD);
+    	delay(300);
     }
+//    	checkChange(i);
+//    	SLCD_StartDisplay(LCD);
+//    	SLCD_TimeDelay(0xFFFFFFU / 8);
+//    	SLCD_StopDisplay(LCD);
+//    }
+
+//    for (temp = 21.6; temp<31; temp += 0.05){
+//    		color_picker(temp,&led_val);
+//    		set_led(led_val);
+//    		delay(300);
+//	}
 
     while(1){}
 }
