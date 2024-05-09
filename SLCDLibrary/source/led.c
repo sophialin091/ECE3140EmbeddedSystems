@@ -83,7 +83,7 @@ void set15MHz(void){
 void led_init(void) {
 
 	//Clock Port E and Port D
-	SIM->SCGC5 |= SIM_SCGC5_PORTE_MASK | SIM_SCGC5_PORTD_MASK;
+	SIM->SCGC5 = SIM_SCGC5_PORTE_MASK | SIM_SCGC5_PORTD_MASK;
 
 	// set up red LED0
 	PORTE->PCR[RED_LED_PIN] = PORT_PCR_MUX(0b001);
@@ -115,8 +115,9 @@ void led_init(void) {
 	PTE->PCOR = 1 << SERIAL_LED_PIN; // set output low
 	PTE->PDDR |= 1 << SERIAL_LED_PIN; // make it output
 
-	set15MHz();
+   set15MHz();
 
+	delay(500);
 	led_off();
 	led_off();
 

@@ -13,6 +13,9 @@
 void SLCD_Setup(void);
 
 
+void SLCD_Free(void);
+
+
 /**
  * @brief Delays the execution by cycling NOP instruction.
  * @param count The number of cycles to delay.
