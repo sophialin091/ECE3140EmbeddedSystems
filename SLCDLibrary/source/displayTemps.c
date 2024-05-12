@@ -46,26 +46,14 @@ void p1 (void)
 	if (i <100){
 	l_lock(&l);
 	led_init();
-	//set15MHz();
 	//led_init();
 	grb32_t led_val;
 	//setDecimal(room_temperatures[i]);
 	color_picker(room_temperatures[i], &led_val);
 	set_led(led_val);
-	//delay(300);
 	i++;
 	l_unlock(&l);
 	}
-//	l_lock(&l);
-//	led_init();
-//	for (int i = 0; i<9; i++){
-//	grb32_t led_val;
-//	//setDecimal(room_temperatures[i]);
-//	color_picker(room_temperatures[i], &led_val);
-//	set_led(led_val);
-//	delay(300);
-//	}
-//	l_unlock(&l);
 
 }
 
@@ -77,14 +65,11 @@ void p2 (void ){
 
 	setDecimal(room_temperatures[i]);
 
-	red_on_frdm();
-	delay(300);
-	red_off_frdm();
 	//checkChange(i);
 	SLCD_StartDisplay(LCD);
-	SLCD_TimeDelay(0xFFFFFFU/8);
-	SLCD_StopDisplay(LCD);
-	SLCD_Free();
+	SLCD_TimeDelay(0xFFFFFFU/16);
+	//SLCD_StopDisplay(LCD);
+	//SLCD_Free();
 //	i++;
 	l_unlock(&l);
 	}
@@ -95,7 +80,6 @@ void p2 (void ){
 
 int main(void)
 {
-	//set15MHz();
 
 //	 for(int i = 0; i < 100; i++){
 //	//    	setDecimal(room_temperatures[i]);
@@ -166,7 +150,17 @@ int main(void)
 	 		 		 	        }
 	 		 		 	}
 
-	 		 	 process_start();
+		 process_start();
+		for (int k = 0; k <5; k++){
+									if (process_create(p1, 20) < 0) {
+										return -1;
+									}
+									if (process_create(p2, 20) < 0) {
+										return -1;
+									}
+							}
+
+					 process_start();
 
 	 while (1) {}
 }

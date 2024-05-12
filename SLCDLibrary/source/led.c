@@ -35,10 +35,10 @@ int clock_set_to_15=0;
 void set15MHz(void){
 
 	//Make sure this runs only once
-	if(clock_set_to_15){
-		return;
-	}
-	clock_set_to_15=1;
+	//if(clock_set_to_15){
+	//	return;
+	//}
+	//clock_set_to_15=1;
 
 	/* The clock generation options for this chip are
 	 * somewhat complicated with many options for different
@@ -115,7 +115,7 @@ void led_init(void) {
 	PTE->PCOR = 1 << SERIAL_LED_PIN; // set output low
 	PTE->PDDR |= 1 << SERIAL_LED_PIN; // make it output
 
-   set15MHz();
+    set15MHz();
 
 	delay(500);
 	led_off();
