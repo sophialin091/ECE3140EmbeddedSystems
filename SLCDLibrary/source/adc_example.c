@@ -62,12 +62,11 @@ void SetupADC(){
 int main(void) {
 
 	int light_val;
-
     // vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
 
     // THIS CODE IS ONLY HERE FOR THE PRINTF
     BOARD_InitBootPins();
-    BOARD_InitBootClocks();
+    BOARD_BootClockRUN();
     BOARD_InitDebugConsole();
 
     //^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -76,6 +75,8 @@ int main(void) {
 
     SIM->SCGC5 |= (1<<13); // Enable Light Sensor I/O Port
     					   // Pin defaults to ADC
+
+
 
     while(1) {
 

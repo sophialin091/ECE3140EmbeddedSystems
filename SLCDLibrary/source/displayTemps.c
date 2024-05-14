@@ -80,7 +80,7 @@ void p2 (void ){
 
 int main(void)
 {
-
+PRINTF("hi");
 //	 for(int i = 0; i < 100; i++){
 //	//    	setDecimal(room_temperatures[i]);
 //	    	color_picker(room_temperatures[i], &led_val);

@@ -35,6 +35,12 @@
 #ifndef _PIN_MUX_H_
 #define _PIN_MUX_H_
 
+#define BOARD_DEBUG_UART_RX_PORT PORTA
+#define BOARD_DEBUG_UART_RX_PIN 1U
+#define BOARD_DEBUG_UART_TX_PIN 2U
+#define BOARD_DEBUG_UART_TX_PORT PORTA
+#define SOPT5_UART0ODE_DISABLED 0x00u
+
 /***********************************************************************************************************************
  * Definitions
  **********************************************************************************************************************/
@@ -69,6 +75,11 @@ extern "C" {
  *
  */
 void BOARD_InitPins(void);
+
+
+void BOARD_InitDEBUG_UART(void);
+
+void BOARD_InitBootPins();
 
 #if defined(__cplusplus)
 }
