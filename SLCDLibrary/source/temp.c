@@ -37,25 +37,25 @@ void cooler(grb32_t * led){
 }
 
 void color_picker(float temp, grb32_t * led){
-	if (temp>=22 && temp<=24){
+	if (temp>=0 && temp<=250){
 		led->red = 0;
-		led->green = (temp-22)*32;
+		led->green = (temp)*0.25;
 		led->blue = 64;
 
 	}
-	else if (temp>=24 && temp<=26){
+	else if (temp>=250 && temp<=500){
 		led->red = 0;
 		led->green = 64;
-		led->blue = 64-(temp-24)*32;
+		led->blue = 64-(temp-250)*0.25;
 	}
-	else if (temp>=26 && temp<=28){
-		led->red = (temp-26)*32;
+	else if (temp>=500 && temp<=750){
+		led->red = (temp-500)*0.25;
 		led->green = 64;
 		led->blue = 0;
 	}
-	else if (temp>=28 && temp<=30){
+	else if (temp>=750 && temp<=1000){
 		led->red = 64;
-		led->green = 64-(temp-28)*32;
+		led->green = 64-(temp-750)*0.25;
 		led->blue = 0;
 	}
 	else {
