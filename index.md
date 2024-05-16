@@ -1,4 +1,5 @@
 # Light Responsive LEDs
+Project Video: https://drive.google.com/file/d/1DB2ydWQcAcyeCEtqyZ5Ov-C7LJkys-d6/view?usp=sharing
 ## Overview
 The purpose of this project was to design, implement, and test an embedded system that dynamically changes the color of an external LED based on the output of a light sensor. This system features an onboard Segment LCD that displays the value of the light sensor, as well as onboard LEDs that indicate whether the light intensity is increasing or decreasing.
 
