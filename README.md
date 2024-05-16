@@ -2,7 +2,7 @@
 
 ## epl44
 Answered## sl2383
-We will make a thermal LED that changes the external LED color based on the temperature sensed on a thermistor. The temperature will also be displayed on the on board LCD screen. Finally we will turn on either the red or green on board LED based on whether the temperature is increasing or decreasing.
+We will make a light sensing LED that changes the external LED color based on the light value sensed via the onboard light sensor. The light value will also be displayed on the on board LCD screen. Finally we will turn on either the red or green on board LED based on whether the light value is increasing or decreasing.
 
 # Feedback
 # Project Web-Page
