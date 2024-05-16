@@ -5,6 +5,7 @@ The purpose of this project was to design, implement, and test an embedded syste
 The block diagram below gives a high-level overview of the design (Figure 1). First, the onboard ADC converts light sensor outputs into digital readings. Then, these readings are displayed on the onboard LCD screen and used to change the color of the external LED. If the light intensity is increasing, the green onboard LED turns on; if the light intensity is decreasing, the red onboard LED turns on. We established a serial connection between the FRDM-KL46Z and our personal computers for debugging and testing purposes.
 
 ![alt text](<Screenshot 2024-05-15 235423.png>)
+
 Figure 1. Block Diagram
 
 Key Concepts: LEDs, Light Sensors, ADCs, LCD Screens, Concurrency, Locking, PIT Interrupts
