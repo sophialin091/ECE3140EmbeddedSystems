@@ -1,10 +1,6 @@
 #include <stdint.h>
 #include "led.h"
 
-//use typical range of 22 - 30 Celsius (R,G,B)
-// 30 C: (64, 0, 0)
-// 26 C: (0, 64, 0)
-// 22 C: (0, 0, 64)
 
 void hotter(grb32_t * led){
 	if (led->green<64 && led->blue==64) {
