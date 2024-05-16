@@ -1,8 +1,3 @@
-
-
-![alt text](<Screenshot 2024-05-15 224344.png>)
-
-
 # Light Responsive LEDs
 ## Overview
 The purpose of this project was to design, implement, and test an embedded system that dynamically changes the color of an external LED based on the output of a light sensor. This system features an onboard Segment LCD that displays the value of the light sensor, as well as onboard LEDs that indicate whether the light intensity is increasing or decreasing.
@@ -36,6 +31,7 @@ To implement this project, we needed to design a concurrency package capable of 
 
 To implement concurrency, we utilized 2 PIT (Periodic Interrupt Timers) channels on the FRDM board. PIT[0], is used to context switch between processes 1 and 2, which hold the LED setup and SLCD code respectively. Because both the SLCD and the serial LEDs make modifications to the MCG ( Multipurpose Clock Generator) we needed to ensure that the setup function calls for each of the respective processes did not interfere with each other to cause unintentional behavior. 
 
+![alt text](<Screenshot 2024-05-15 224344.png>)
 
 Above: MCG Configuration Diagram
 
