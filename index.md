@@ -4,6 +4,7 @@ The purpose of this project was to design, implement, and test an embedded syste
 
 The block diagram below gives a high-level overview of the design (Figure 1). First, the onboard ADC converts light sensor outputs into digital readings. Then, these readings are displayed on the onboard LCD screen and used to change the color of the external LED. If the light intensity is increasing, the green onboard LED turns on; if the light intensity is decreasing, the red onboard LED turns on. We established a serial connection between the FRDM-KL46Z and our personal computers for debugging and testing purposes.
 
+![alt text](<Screenshot 2024-05-15 235423.png>)
 Figure 1. Block Diagram
 
 Key Concepts: LEDs, Light Sensors, ADCs, LCD Screens, Concurrency, Locking, PIT Interrupts
@@ -32,6 +33,7 @@ To implement this project, we needed to design a concurrency package capable of 
 To implement concurrency, we utilized 2 PIT (Periodic Interrupt Timers) channels on the FRDM board. PIT[0], is used to context switch between processes 1 and 2, which hold the LED setup and SLCD code respectively. Because both the SLCD and the serial LEDs make modifications to the MCG ( Multipurpose Clock Generator) we needed to ensure that the setup function calls for each of the respective processes did not interfere with each other to cause unintentional behavior. 
 
 ![alt text](<Screenshot 2024-05-15 224344.png>)
+
 
 Above: MCG Configuration Diagram
 
