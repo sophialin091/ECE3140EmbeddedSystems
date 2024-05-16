@@ -1,6 +1,6 @@
 
-![alt text](<Screenshot 2024-05-03 231925.png>)
-![alt text](<Screenshot 2024-05-03 231925.png>)
+
+![alt text](<Screenshot 2024-05-15 224344.png>)
 
 
 # Light Responsive LEDs
