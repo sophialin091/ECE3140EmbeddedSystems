@@ -87,7 +87,7 @@ static int getLight(void){
 void p1 (void)
 {
 	light_val = getLight();
-	if (i <100){
+
 	l_lock(&l);
 	led_init();
 	//led_init();
@@ -95,17 +95,12 @@ void p1 (void)
 	//setDecimal(room_temperatures[i]);
 	color_picker(light_val, &led_val);
 	set_led(led_val);
-	i++;
 	l_unlock(&l);
-	}
 
 }
 
 void p2 (void ){
 
-
-
-	if (i<100){
 	l_lock(&l);
 	SLCD_Setup();
 
@@ -113,15 +108,11 @@ void p2 (void ){
 
 	//checkChange(i);
 	SLCD_StartDisplay(LCD);
-	l_unlock(&l);
 
-
-	delay(2000);
+	delay(3000);
 	SLCD_StopDisplay(LCD);
+    l_unlock(&l);
 	//SLCD_Free();
-//	i++;
-
-	}
 }
 
 
@@ -147,15 +138,21 @@ int main(void)
 	 	if (process_create(p2, 20) < 0) {
 	 		return -1;
 	 	}
-	 	if (process_create(checkChange, 20) < 0) {
-	 	    return -1;
-	 	}
 	 	process_start();
 	}
 
 
 
 
+}
+
+void PIT1_Service(void){
+	/*
+	Insert Code Here
+	*/
+	checkChange();
+	//green_toggle_frdm();
+	PIT->CHANNEL[1].TFLG = PIT_TFLG_TIF_MASK;
 }
 
 
